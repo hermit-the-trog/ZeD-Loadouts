@@ -6,9 +6,10 @@
 -- While a Casual or Accessible restock (or unpack) runs, its step shows in the
 -- thought bubble over the character's head, the one that already shows the
 -- action (ZeD-GUI's ZeD.ActionBar.addLine): under the running action's name, the
--- last notice ("Bandage x2 from the Bathroom Cabinet") or, walking, "Walking to
--- 2 of 3, 0:40 left"; between actions, "Restock" over that line. At the end the
--- same bubble says "Restock done" (or the stop's reason) for a moment. The full
+-- next item, where it is and the count ("Screwdriver, Crate, 1 of 3") or, walking,
+-- "Walking to 2 of 3, 0:40 left"; between actions, "Restock" over that line. Done,
+-- a small bubble with a green check (ZeD.Bubbles.noteIcon) and the line goes;
+-- stopped, the stop's reason in the bubble for a moment. The full
 -- to-do stays on the loadout's Journal page. Stopping is the game's way: walk,
 -- or press any pad button (Casual then waits, Accessible stops; ZeD_Restock.lua).
 -- (Hermit, Nov 28 2026: this replaces the to-do pinned at the screen's left edge,
@@ -87,7 +88,14 @@ function RL.line(pn)
         local t = getTimestampMs() - (run.doneMs or 0)
         if t < 0 or t > RL.LINGER_MS then return nil end
         if run.stopped then return { head = head, line = ZeD.tr(STOP_KEY[run.stopped] or STOP_KEY.user), tone = "dim" } end
-        return { head = ZeD.tr(unpack and "UI_ZeD_Restock_DoneUnpack" or "UI_ZeD_Restock_Done"), line = "", tone = "good" }
+        -- done: a small bubble with a green check, once, in place of "Restock done" in the thought bubble (Hermit,
+        -- Nov 28 2026: "just a check, a green check, in a smaller bubble"); the thought bubble's line goes
+        if not run._rlChecked then
+            run._rlChecked = true
+            local Bb = ZeD.Bubbles
+            if Bb and Bb.noteIcon then pcall(Bb.noteIcon, pn, "check") end
+        end
+        return nil
     end
     if run.mode == "accessible" then
         local at, n, left = R.progress(p, run)

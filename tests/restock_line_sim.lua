@@ -5,7 +5,7 @@
 --   OFF     no line for Loadouts off, no run, a Hardcore run, a run whose end has gone by
 --   RUN     Casual: the last notice (commas for " | "), else the waiting line; Accessible: "Walking to 2 of 3, ..."
 --           from the run's progress, else the taking line; unpack's head is Unpack
---   END     done: "Restock done" (good) for RL.LINGER_MS; stopped: the reason under the head (dim)
+--   END     done: a green check in a small bubble, once, and no line; stopped: the reason under the head (dim)
 --   NOTE    a Casual / Accessible run's notice stays out of the over-head notes once the line is shown
 -- Run from the add-on's folder:  lua51 tests/restock_line_sim.lua
 local ADDON = string.gsub(arg and arg[0] or "", "tests[/\\]restock_line_sim%.lua$", "")
@@ -118,12 +118,18 @@ check("NEXT: an unpack names the item and where it goes", l and l.line == "Knife
 ROWS, LOOT = {}, {}
 
 -- END
+local shown = {}
+ZeD.Bubbles = { noteIcon = function(pn, kind) shown[#shown + 1] = { pn = pn, kind = kind } end }
 R.runs[0] = { mode = "casual", kind = "restock", done = true, doneMs = NOW - 100 }
 l = line()
-check("END: done, Restock done in the positive colour", l and l.head == "UI_ZeD_Restock_Done" and l.tone == "good", l and l.head)
-R.runs[0].kind = "unpack"
+check("END: done, no line in the thought bubble (Hermit: a check in a small bubble instead)", l == nil, l and l.head)
+check("END: done, a green check note for this player", #shown == 1 and shown[1].kind == "check" and shown[1].pn == 0, #shown)
+line(); line()
+check("END: the check is put up once, not every frame", #shown == 1, #shown)
+R.runs[0] = { mode = "casual", kind = "unpack", done = true, doneMs = NOW - 100 }
 l = line()
-check("END: an unpack done says so", l and l.head == "UI_ZeD_Restock_DoneUnpack", l and l.head)
+check("END: an unpack done, the same check", l == nil and #shown == 2 and shown[2].kind == "check", #shown)
+ZeD.Bubbles = nil
 R.runs[0] = { mode = "accessible", kind = "restock", done = true, stopped = "zombie", doneMs = NOW - 100 }
 l = line()
 check("END: stopped, the reason under the head, dimmed", l and l.head == "UI_ZeD_EqBar_Restock" and l.line == "UI_ZeD_Restock_StoppedZombie" and l.tone == "dim", l and l.line)
