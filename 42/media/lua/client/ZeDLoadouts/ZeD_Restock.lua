@@ -996,6 +996,12 @@ local function finish(p, run, why)
         local s = L.store(p)
         if s then s.trip = nil end
     end
+    -- done (not stopped): the green check over the head, put up here where the run ends, so it never waits on the
+    -- thought bubble asking for its line (QA FM, Nov 28 2026: the check never showed)
+    if not why then
+        local RL = ZeD.RestockLine
+        if RL and RL.done then pcall(RL.done, p:getPlayerNum(), run) end
+    end
     touch()
 end
 

@@ -115,6 +115,33 @@ LOOT = { { state = "put", item = knife, dest = { name = "Drawer" } } }
 R.runs[0] = { mode = "casual", kind = "unpack" }
 l = line()
 check("NEXT: an unpack names the item and where it goes", l and l.line == "Knife, Drawer, 1 of 1", l and l.line)
+-- NAME (QA FM, Nov 28 2026: a list line is { type = "Base.Twine" } with no name; the bubble said "?")
+getItemNameFromFullType = function(ft) if ft == "Base.Twine" then return "Twine" end end
+ROWS = { { state = "take", line = { type = "Base.Twine", unit = "n", amount = 1 }, where = "Crate" } }
+R.runs[0] = { mode = "casual", kind = "restock" }
+l = line()
+check("NAME: a line with only a type is named as the game names it", l and l.line == "Twine, Crate, 1 of 1", l and l.line)
+ROWS = { { state = "take", line = { type = "Base.Unknown" }, where = "Crate" } }
+R.runs[0] = { mode = "casual", kind = "restock" }
+l = line()
+check("NAME: a type the game cannot name keeps its type, never ?", l and l.line == "Base.Unknown, Crate, 1 of 1", l and l.line)
+getItemNameFromFullType = nil
+-- DONE (QA FM: the check is put up where the run ends, RL.done, not only when the bubble asks)
+local shown2 = {}
+ZeD.Bubbles = { noteIcon = function(pn, kind) shown2[#shown2 + 1] = kind end }
+local run = { mode = "casual", kind = "restock", done = true, doneMs = NOW }
+RL.done(0, run); RL.done(0, run)
+check("DONE: RL.done puts the check up once per run", #shown2 == 1 and shown2[1] == "check", #shown2)
+RL.done(0, { mode = "hardcore", done = true })
+check("DONE: not for a Hardcore run", #shown2 == 1)
+R.runs[0] = run
+check("DONE: the bubble asking after does not put up a second", line() == nil and #shown2 == 1, #shown2)
+ZeD.Bubbles = nil
+local rs = readFile(LD .. "ZeD_Restock.lua") or ""
+local fa = rs:find("local function finish(p, run, why)", 1, true)
+local fb = fa and rs:find("\nend\n", fa, true)
+local fin = fa and rs:sub(fa, fb) or ""
+check("DONE: the run's end (finish) calls RL.done when not stopped", fin:find("if not why then", 1, true) ~= nil and fin:find("RL.done", 1, true) ~= nil)
 ROWS, LOOT = {}, {}
 
 -- END
