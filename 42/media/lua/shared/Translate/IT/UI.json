@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Assetti",
     "UI_ZeD_Wheel_LoadoutsDetail": "Riassortisci un assetto salvato",
     "UI_ZeD_Wheel_NoLoadouts": "Nessun assetto salvato",
-    "UI_ZeD_Unpack_SpoilsOne": "si guasta in %1 giorno"
+    "UI_ZeD_Unpack_SpoilsOne": "si guasta in %1 giorno",
+    "UI_ZeD_Line_Count": "%1 di %2"
 }

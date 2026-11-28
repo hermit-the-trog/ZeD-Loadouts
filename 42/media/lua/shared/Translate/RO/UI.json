@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Seturi",
     "UI_ZeD_Wheel_LoadoutsDetail": "Reaprovizionează un set salvat",
     "UI_ZeD_Wheel_NoLoadouts": "Niciun set salvat",
-    "UI_ZeD_Unpack_SpoilsOne": "zile până se strică: %1"
+    "UI_ZeD_Unpack_SpoilsOne": "zile până se strică: %1",
+    "UI_ZeD_Line_Count": "%1 din %2"
 }

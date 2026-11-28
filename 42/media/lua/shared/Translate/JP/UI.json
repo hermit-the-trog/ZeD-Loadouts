@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "ロードアウト",
     "UI_ZeD_Wheel_LoadoutsDetail": "保存したロードアウトを補充",
     "UI_ZeD_Wheel_NoLoadouts": "保存されたロードアウトなし",
-    "UI_ZeD_Unpack_SpoilsOne": "%1日で傷む"
+    "UI_ZeD_Unpack_SpoilsOne": "%1日で傷む",
+    "UI_ZeD_Line_Count": "%1/%2"
 }

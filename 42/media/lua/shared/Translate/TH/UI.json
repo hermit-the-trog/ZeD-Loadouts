@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "ชุดอุปกรณ์",
     "UI_ZeD_Wheel_LoadoutsDetail": "เติมของตามชุดอุปกรณ์ที่บันทึกไว้",
     "UI_ZeD_Wheel_NoLoadouts": "ไม่มีชุดอุปกรณ์ที่บันทึกไว้",
-    "UI_ZeD_Unpack_SpoilsOne": "เน่าใน %1 วัน"
+    "UI_ZeD_Unpack_SpoilsOne": "เน่าใน %1 วัน",
+    "UI_ZeD_Line_Count": "%1 จาก %2"
 }

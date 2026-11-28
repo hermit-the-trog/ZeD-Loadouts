@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Equipatges",
     "UI_ZeD_Wheel_LoadoutsDetail": "Reposar un equipatge desat",
     "UI_ZeD_Wheel_NoLoadouts": "Cap equipatge desat",
-    "UI_ZeD_Unpack_SpoilsOne": "es fa malbé en %1 dia"
+    "UI_ZeD_Unpack_SpoilsOne": "es fa malbé en %1 dia",
+    "UI_ZeD_Line_Count": "%1 de %2"
 }

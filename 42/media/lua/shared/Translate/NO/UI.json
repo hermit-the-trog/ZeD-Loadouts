@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Utrustninger",
     "UI_ZeD_Wheel_LoadoutsDetail": "Etterfyll en lagret utrustning",
     "UI_ZeD_Wheel_NoLoadouts": "Ingen utrustninger lagret",
-    "UI_ZeD_Unpack_SpoilsOne": "råtner om %1 dag"
+    "UI_ZeD_Unpack_SpoilsOne": "råtner om %1 dag",
+    "UI_ZeD_Line_Count": "%1 av %2"
 }

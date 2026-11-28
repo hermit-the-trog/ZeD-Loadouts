@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Varustukset",
     "UI_ZeD_Wheel_LoadoutsDetail": "Täydennä tallennettu varustus",
     "UI_ZeD_Wheel_NoLoadouts": "Ei tallennettuja varustuksia",
-    "UI_ZeD_Unpack_SpoilsOne": "pilaantuu %1 päivässä"
+    "UI_ZeD_Unpack_SpoilsOne": "pilaantuu %1 päivässä",
+    "UI_ZeD_Line_Count": "%1/%2"
 }

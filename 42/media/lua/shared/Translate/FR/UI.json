@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Kits",
     "UI_ZeD_Wheel_LoadoutsDetail": "Réapprovisionner un kit enregistré",
     "UI_ZeD_Wheel_NoLoadouts": "Aucun kit enregistré",
-    "UI_ZeD_Unpack_SpoilsOne": "se gâte dans %1 jour"
+    "UI_ZeD_Unpack_SpoilsOne": "se gâte dans %1 jour",
+    "UI_ZeD_Line_Count": "%1 sur %2"
 }

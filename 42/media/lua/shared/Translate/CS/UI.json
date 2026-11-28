@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Sady výbavy",
     "UI_ZeD_Wheel_LoadoutsDetail": "Doplnit zásoby podle uložené sady výbavy",
     "UI_ZeD_Wheel_NoLoadouts": "Žádné uložené sady výbavy",
-    "UI_ZeD_Unpack_SpoilsOne": "kazí se, dnů: %1"
+    "UI_ZeD_Unpack_SpoilsOne": "kazí se, dnů: %1",
+    "UI_ZeD_Line_Count": "%1 z %2"
 }

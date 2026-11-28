@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Комплекты",
     "UI_ZeD_Wheel_LoadoutsDetail": "Пополнить по сохранённому комплекту",
     "UI_ZeD_Wheel_NoLoadouts": "Сохранённых комплектов нет",
-    "UI_ZeD_Unpack_SpoilsOne": "испортится через %1 день"
+    "UI_ZeD_Unpack_SpoilsOne": "испортится через %1 день",
+    "UI_ZeD_Line_Count": "%1 из %2"
 }

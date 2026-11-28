@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Zestawy",
     "UI_ZeD_Wheel_LoadoutsDetail": "Uzupełnij zapisany zestaw",
     "UI_ZeD_Wheel_NoLoadouts": "Brak zapisanych zestawów",
-    "UI_ZeD_Unpack_SpoilsOne": "psuje się za %1 dzień"
+    "UI_ZeD_Unpack_SpoilsOne": "psuje się za %1 dzień",
+    "UI_ZeD_Line_Count": "%1 z %2"
 }

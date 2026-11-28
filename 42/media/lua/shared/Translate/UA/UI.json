@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Комплекти",
     "UI_ZeD_Wheel_LoadoutsDetail": "Поповнити за збереженим комплектом",
     "UI_ZeD_Wheel_NoLoadouts": "Збережених комплектів немає",
-    "UI_ZeD_Unpack_SpoilsOne": "псується за %1 дн."
+    "UI_ZeD_Unpack_SpoilsOne": "псується за %1 дн.",
+    "UI_ZeD_Line_Count": "%1 з %2"
 }

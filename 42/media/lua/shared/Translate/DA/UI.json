@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Udrustninger",
     "UI_ZeD_Wheel_LoadoutsDetail": "Genopfyld en gemt udrustning",
     "UI_ZeD_Wheel_NoLoadouts": "Ingen udrustninger gemt",
-    "UI_ZeD_Unpack_SpoilsOne": "forgår om %1 dag"
+    "UI_ZeD_Unpack_SpoilsOne": "forgår om %1 dag",
+    "UI_ZeD_Line_Count": "%1 af %2"
 }
