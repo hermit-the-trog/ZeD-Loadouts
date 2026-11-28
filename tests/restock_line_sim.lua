@@ -22,6 +22,7 @@ check("ZeD_RestockPin.lua is gone", readFile(LD .. "ZeD_RestockPin.lua") == nil)
 if not src then print("restock_line_sim: " .. checks .. " checks, " .. failed .. " failed"); os.exit(1) end
 
 local NOW = 50000
+ROWS, LOOT = {}, {}
 function getTimestampMs() return NOW end
 local P0 = { name = "p0" }
 function getSpecificPlayer(pn) if pn == 0 then return P0 end end
@@ -31,8 +32,15 @@ local function load(withPoint)
     local reg = {}
     ZeD = {
         Lists = { on = function() return ZeD._listsOn end },
-        tr = function(k, a, b, c) if k == "UI_ZeD_Restock_Walking" then return ("Walking to %s of %s | %s left"):format(a, b, c) end; return k end,
+        tr = function(k, a, b, c)
+            if k == "UI_ZeD_Restock_Walking" then return ("Walking to %s of %s | %s left"):format(a, b, c) end
+            if k == "UI_ZeD_Line_Count" then return ("%s of %s"):format(a, b) end
+            return k
+        end,
         Restock = { runs = {}, timeText = function(s) return ("%d:%02d"):format(math.floor(s / 60), s % 60) end,
+                    plan = function(p) return { rows = ROWS } end,
+                    unpackPlan = function(p) return { loot = LOOT } end,
+                    call = function(o, m) return o and o[m] and o[m](o) end,
                     progress = function(p, run) return run._at, run._n, run._left end },
     }
     ZeD._listsOn = true
@@ -77,6 +85,37 @@ check("RUN: Accessible with no stops, the taking line", l and l.line == "UI_ZeD_
 R.runs[0] = { mode = "casual", kind = "unpack", notice = "x" }
 l = line()
 check("RUN: an unpack's head is Unpack", l and l.head == "UI_ZeD_EqBar_Unpack", l and l.head)
+
+-- NEXT (Hermit, Nov 28 2026: the line names the next item, where it is and how far along)
+local function row(state, name, where) return { state = state, line = { name = name }, where = where } end
+ROWS = { row("on", "Bandage", "on you"), row("take", "Screwdriver", "Crate"), row("none", "Pills", ""), row("take", "Hammer", "Shelf"), row("fill", "Water", "Sink") }
+R.runs[0] = { mode = "casual", kind = "restock", notice = "Screwdriver x1 from the Crate" }
+NOW = NOW + 5000
+l = line()
+check("NEXT: the first line still to get, its place and the count (on and none are not steps)", l and l.line == "Screwdriver, Crate, 1 of 3", l and l.line)
+table.remove(ROWS, 2)
+l = line()
+check("NEXT: read again only after RL.NEXT_MS (the plan scans the containers)", l and l.line == "Screwdriver, Crate, 1 of 3", l and l.line)
+NOW = NOW + RL.NEXT_MS + 1
+l = line()
+check("NEXT: one done, the next item and 2 of 3", l and l.line == "Hammer, Shelf, 2 of 3", l and l.line)
+ROWS = { row("on", "Bandage", "on you"), row("none", "Pills", "") }
+NOW = NOW + RL.NEXT_MS + 1
+l = line()
+check("NEXT: nothing left to name, the last notice", l and l.line == "Screwdriver x1 from the Crate", l and l.line)
+R.runs[0] = { mode = "accessible", kind = "restock" }
+ROWS = { row("far", "Rope", "Garage") }
+l = line()
+check("NEXT: Accessible with no walk, the next item (a place a walk away too)", l and l.line == "Rope, Garage, 1 of 1", l and l.line)
+R.runs[0] = { mode = "accessible", kind = "restock", _at = 1, _n = 2, _left = 65 }
+l = line()
+check("NEXT: walking, the stop and the time left still", l and l.line == "Walking to 1 of 2, 1:05 left", l and l.line)
+local knife = { getDisplayName = function() return "Knife" end }
+LOOT = { { state = "put", item = knife, dest = { name = "Drawer" } } }
+R.runs[0] = { mode = "casual", kind = "unpack" }
+l = line()
+check("NEXT: an unpack names the item and where it goes", l and l.line == "Knife, Drawer, 1 of 1", l and l.line)
+ROWS, LOOT = {}, {}
 
 -- END
 R.runs[0] = { mode = "casual", kind = "restock", done = true, doneMs = NOW - 100 }

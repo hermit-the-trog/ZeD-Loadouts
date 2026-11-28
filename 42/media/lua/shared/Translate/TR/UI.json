@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Donanım setleri",
     "UI_ZeD_Wheel_LoadoutsDetail": "Kayıtlı bir donanım setinden stok yenile",
     "UI_ZeD_Wheel_NoLoadouts": "Kayıtlı donanım seti yok",
-    "UI_ZeD_Unpack_SpoilsOne": "%1 günde bozulur"
+    "UI_ZeD_Unpack_SpoilsOne": "%1 günde bozulur",
+    "UI_ZeD_Line_Count": "%1/%2"
 }

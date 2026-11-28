@@ -37,6 +37,43 @@ local STOP_KEY = { zombie = "UI_ZeD_Restock_StoppedZombie", hurt = "UI_ZeD_Resto
 -- the run's own words use " | " between parts; the bubble's face reads a comma better
 local function commas(s) return (tostring(s or ""):gsub(" | ", ", ")) end
 
+-- The next thing on the to-do, where it is and how far along: "Screwdriver, Crate, 1 of 3" (Hermit, Nov 28 2026: the
+-- line names the item; the mode's own description read as help text). The plan is read once a second at most (it scans
+-- the containers), kept on the run. The count is the run's own: the most lines it has had still to do, less those left.
+RL.NEXT_MS = 1000
+local NEXT_STATES = { take = true, fill = true, far = true, ask = true, put = true, pick = true }
+function RL.next(p, run)
+    local now = getTimestampMs()
+    local c = run._rlNext
+    if c and now >= c.ms and now - c.ms < RL.NEXT_MS then return c.text end
+    local left, first = 0, nil
+    if run.kind == "unpack" then
+        local ok, up = pcall(R.unpackPlan, p)
+        for _, e in ipairs(ok and up and up.loot or {}) do
+            if NEXT_STATES[e.state] then
+                left = left + 1
+                if not first then first = { name = R.call(e.item, "getDisplayName") or "?", where = e.dest and e.dest.name or "" } end
+            end
+        end
+    else
+        local ok, plan = pcall(R.plan, p, {})
+        for _, row in ipairs(ok and plan and plan.rows or {}) do
+            if NEXT_STATES[row.state] then
+                left = left + 1
+                if not first then first = { name = row.line and row.line.name or "?", where = row.where or "" } end
+            end
+        end
+    end
+    local text = nil
+    if first then
+        run._rlMost = math.max(run._rlMost or 0, left)
+        local at = run._rlMost - left + 1
+        text = first.name .. ((first.where ~= "") and (", " .. first.where) or "") .. ", " .. ZeD.tr("UI_ZeD_Line_Count", at, run._rlMost)
+    end
+    run._rlNext = { ms = now, text = text }
+    return text
+end
+
 --- The bubble's line for player pn: { head, line, tone } or nil (no Casual / Accessible run, or its end gone by).
 function RL.line(pn)
     if not (ZeD.Lists and ZeD.Lists.on()) then return nil end   -- (Loadouts and outfits off: Options.lua)
@@ -55,9 +92,12 @@ function RL.line(pn)
     if run.mode == "accessible" then
         local at, n, left = R.progress(p, run)
         if at then return { head = head, line = commas(ZeD.tr("UI_ZeD_Restock_Walking", at, n, R.timeText(left))) } end
-        return { head = head, line = ZeD.tr("UI_ZeD_Restock_Taking") }
     end
-    return { head = head, line = commas(run.notice or ZeD.tr("UI_ZeD_Restock_Waiting")) }
+    -- the next item; with nothing left to name, the last notice, else the mode's own line
+    local nx = RL.next(p, run)
+    if nx then return { head = head, line = nx } end
+    if run.notice then return { head = head, line = commas(run.notice) } end
+    return { head = head, line = ZeD.tr(run.mode == "accessible" and "UI_ZeD_Restock_Taking" or "UI_ZeD_Restock_Waiting") }
 end
 
 --- True when ZeD-GUI draws the line (its add-on point is there): the run's notices then stay out of the over-head

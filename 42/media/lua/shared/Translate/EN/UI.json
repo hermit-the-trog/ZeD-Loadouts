@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Loadouts",
     "UI_ZeD_Wheel_LoadoutsDetail": "Restock a saved loadout",
     "UI_ZeD_Wheel_NoLoadouts": "No loadouts saved",
-    "UI_ZeD_Unpack_SpoilsOne": "spoils in %1 day"
+    "UI_ZeD_Unpack_SpoilsOne": "spoils in %1 day",
+    "UI_ZeD_Line_Count": "%1 of %2"
 }

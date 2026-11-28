@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Loadout",
     "UI_ZeD_Wheel_LoadoutsDetail": "Isi Ulang loadout tersimpan",
     "UI_ZeD_Wheel_NoLoadouts": "Tidak ada loadout tersimpan",
-    "UI_ZeD_Unpack_SpoilsOne": "basi dalam %1 hari"
+    "UI_ZeD_Unpack_SpoilsOne": "basi dalam %1 hari",
+    "UI_ZeD_Line_Count": "%1 dari %2"
 }

@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Kits",
     "UI_ZeD_Wheel_LoadoutsDetail": "Reposição de um kit guardado",
     "UI_ZeD_Wheel_NoLoadouts": "Nenhum kit guardado",
-    "UI_ZeD_Unpack_SpoilsOne": "estraga em %1 dia"
+    "UI_ZeD_Unpack_SpoilsOne": "estraga em %1 dia",
+    "UI_ZeD_Line_Count": "%1 de %2"
 }

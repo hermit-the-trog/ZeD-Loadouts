@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "配裝",
     "UI_ZeD_Wheel_LoadoutsDetail": "補貨已儲存的配裝",
     "UI_ZeD_Wheel_NoLoadouts": "沒有已儲存的配裝",
-    "UI_ZeD_Unpack_SpoilsOne": "%1 天後變質"
+    "UI_ZeD_Unpack_SpoilsOne": "%1 天後變質",
+    "UI_ZeD_Line_Count": "%2 之 %1"
 }

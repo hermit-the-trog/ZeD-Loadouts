@@ -201,5 +201,6 @@
     "UI_ZeD_Wheel_Loadouts": "Csomagok",
     "UI_ZeD_Wheel_LoadoutsDetail": "Mentett csomag utánpótlása",
     "UI_ZeD_Wheel_NoLoadouts": "Nincs mentett csomag",
-    "UI_ZeD_Unpack_SpoilsOne": "%1 nap alatt megromlik"
+    "UI_ZeD_Unpack_SpoilsOne": "%1 nap alatt megromlik",
+    "UI_ZeD_Line_Count": "%1/%2"
 }
