@@ -1,7 +1,7 @@
 -- ZeD-Loadouts/42/media/lua/client/ZeDLoadouts/ZeD_Restock.lua
 -- ============================================================================
 -- RESTOCK AND UNPACK: THE ENGINE - client logic, no drawing (the Equip tab's
--- bar and to-do are ZeD_EquipLoadout.lua, the pinned list ZeD_RestockPin.lua).
+-- bar and to-do are ZeD_EquipLoadout.lua, the step over the head ZeD_RestockLine.lua).
 -- What it does:
 --   * the lists applied (one outfit, one loadout, the days), kept with the
 --     character beside the lists (player:getModData().ZeD_Lists.applied);
@@ -922,6 +922,10 @@ end
 local function notice(p, run, text)
     run.notice = text
     run.noticeMs = getTimestampMs()
+    -- (a Casual / Accessible run says it in the thought bubble, ZeD_RestockLine.lua: no over-head note as well;
+    -- Hermit, Nov 28 2026)
+    local RL = ZeD.RestockLine
+    if (run.mode == "casual" or run.mode == "accessible") and RL and RL.shown and RL.shown() then return end
     if HaloTextHelper and HaloTextHelper.addText then pcall(HaloTextHelper.addText, p, text)
     elseif HaloTextHelper and HaloTextHelper.addGoodText then pcall(HaloTextHelper.addGoodText, p, text) end
 end

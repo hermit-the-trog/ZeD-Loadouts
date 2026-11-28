@@ -274,7 +274,7 @@ do
     -- every literal key the add-on's Lua names
     local missing = {}
     for _, f in ipairs({ "Options.lua", "ZeD_EquipLoadout.lua", "ZeD_JournalLists.lua", "ZeD_Lists.lua", "ZeD_ListsMenu.lua",
-                         "ZeD_Restock.lua", "ZeD_RestockPin.lua" }) do
+                         "ZeD_Restock.lua", "ZeD_RestockLine.lua" }) do
         local code = (readFile(LD .. f) or ""):gsub("%-%-[^\n]*", "")
         for k in code:gmatch('"(UI_ZeD_[%w_]+)"') do
             if not en[k] and not zedEn[k] then missing[#missing + 1] = f .. ":" .. k end

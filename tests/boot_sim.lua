@@ -38,7 +38,7 @@ local function readFile(p)
 end
 
 local FILES = { "Options.lua", "ZeD_EquipLoadout.lua", "ZeD_JournalLists.lua", "ZeD_Lists.lua", "ZeD_ListsMenu.lua",
-                "ZeD_Restock.lua", "ZeD_RestockPin.lua" }   -- (the game loads a folder's files in name order)
+                "ZeD_Restock.lua", "ZeD_RestockLine.lua" }   -- (the game loads a folder's files in name order)
 -- ZeD's files the add-on asks for that this sim loads for real; every other require is the game's or ZeD's drawing
 local ZED_REAL = { ["ZeD/ZeD_AddonAPI"] = ZED .. "42/media/lua/client/ZeD/ZeD_AddonAPI.lua" }
 

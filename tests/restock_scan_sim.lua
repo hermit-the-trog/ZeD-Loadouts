@@ -509,8 +509,10 @@ check("... taken once R.HOME_TICK_MS has gone by", store.trip ~= nil)
 check("the run tick is 167 ms and the home check 500 ms (the old 10 and 30 frames at 60)", NEW.RUN_TICK_MS == 167 and NEW.HOME_TICK_MS == 500)
 local ticksSrc = newSrc:find("_tick %%", 1, false)
 check("no frame-count throttle left in ZeD_Restock.lua", ticksSrc == nil)
-local pinSrc = readFile(LD .. "ZeD_RestockPin.lua") or ""
-check("no frame-count throttle left in ZeD_RestockPin.lua", not pinSrc:find("n %% 15", 1, false) and pinSrc:find("getTimestampMs", 1, true) ~= nil)
+-- (Nov 28 2026: the pinned to-do is gone; its step shows in the thought bubble, ZeD_RestockLine.lua)
+local lineSrc = readFile(LD .. "ZeD_RestockLine.lua") or ""
+check("no pinned to-do left: ZeD_RestockPin.lua is gone", readFile(LD .. "ZeD_RestockPin.lua") == nil)
+check("the step goes to ZeD's thought bubble (ZeD.ActionBar.addLine)", lineSrc:find('addLine("restock"', 1, true) ~= nil)
 
 -- ---------------------------------------------------------------------------
 section("the Equip tab's fold, shut")
