@@ -42,6 +42,17 @@ local function commas(s) return (tostring(s or ""):gsub(" | ", ", ")) end
 -- line names the item; the mode's own description read as help text). The plan is read once a second at most (it scans
 -- the containers), kept on the run. The count is the run's own: the most lines it has had still to do, less those left.
 RL.NEXT_MS = 1000
+-- a list line's words: its own name, else the game's name for its type ({ type = "Base.Twine" } has no name; QA FM)
+function RL.nameOf(ln)
+    if not ln then return "?" end
+    if ln.name and ln.name ~= "" then return ln.name end
+    local ft = ln.type
+    if ft and getItemNameFromFullType then
+        local ok, nm = pcall(getItemNameFromFullType, ft)
+        if ok and nm and nm ~= "" then return nm end
+    end
+    return ft or "?"
+end
 local NEXT_STATES = { take = true, fill = true, far = true, ask = true, put = true, pick = true }
 function RL.next(p, run)
     local now = getTimestampMs()
@@ -61,7 +72,7 @@ function RL.next(p, run)
         for _, row in ipairs(ok and plan and plan.rows or {}) do
             if NEXT_STATES[row.state] then
                 left = left + 1
-                if not first then first = { name = row.line and row.line.name or "?", where = row.where or "" } end
+                if not first then first = { name = RL.nameOf(row.line), where = row.where or "" } end
             end
         end
     end
@@ -73,6 +84,15 @@ function RL.next(p, run)
     end
     run._rlNext = { ms = now, text = text }
     return text
+end
+
+--- The run is done (Hermit, Nov 28 2026: "just a check, a green check, in a smaller bubble"): the check over player
+--- pn's head, once per run. Casual and Accessible only, as the line.
+function RL.done(pn, run)
+    if not run or run._rlChecked or not (run.mode == "casual" or run.mode == "accessible") then return end
+    run._rlChecked = true
+    local Bb = ZeD.Bubbles
+    if Bb and Bb.noteIcon then pcall(Bb.noteIcon, pn, "check") end
 end
 
 --- The bubble's line for player pn: { head, line, tone } or nil (no Casual / Accessible run, or its end gone by).
@@ -88,13 +108,9 @@ function RL.line(pn)
         local t = getTimestampMs() - (run.doneMs or 0)
         if t < 0 or t > RL.LINGER_MS then return nil end
         if run.stopped then return { head = head, line = ZeD.tr(STOP_KEY[run.stopped] or STOP_KEY.user), tone = "dim" } end
-        -- done: a small bubble with a green check, once, in place of "Restock done" in the thought bubble (Hermit,
-        -- Nov 28 2026: "just a check, a green check, in a smaller bubble"); the thought bubble's line goes
-        if not run._rlChecked then
-            run._rlChecked = true
-            local Bb = ZeD.Bubbles
-            if Bb and Bb.noteIcon then pcall(Bb.noteIcon, pn, "check") end
-        end
+        -- done: a small bubble with a green check (RL.done, put up by the run's end in ZeD_Restock.lua; here too in
+        -- case it was missed), in place of "Restock done" in the thought bubble; the thought bubble's line goes
+        RL.done(pn, run)
         return nil
     end
     if run.mode == "accessible" then
