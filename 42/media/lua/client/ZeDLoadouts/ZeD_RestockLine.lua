@@ -93,6 +93,16 @@ function RL.done(pn, run)
     run._rlChecked = true
     local Bb = ZeD.Bubbles
     if Bb and Bb.noteIcon then pcall(Bb.noteIcon, pn, "check") end
+    RL.clearEnd(pn)
+end
+
+-- (Hermit, Nov 28 2026: "The check is enough. The check says done. It doesn't need to say done, done.") the last
+-- action's own DONE bubble goes with the check: dropped when the check goes up, and again each frame for a moment after
+-- (the action's end can land a frame later than the run's)
+RL.CLEAR_MS = 1500
+function RL.clearEnd(pn)
+    local AB = ZeD.ActionBar
+    if AB and AB.clearEnd then pcall(AB.clearEnd, pn) end
 end
 
 --- The bubble's line for player pn: { head, line, tone } or nil (no Casual / Accessible run, or its end gone by).
@@ -111,6 +121,7 @@ function RL.line(pn)
         -- done: a small bubble with a green check (RL.done, put up by the run's end in ZeD_Restock.lua; here too in
         -- case it was missed), in place of "Restock done" in the thought bubble; the thought bubble's line goes
         RL.done(pn, run)
+        if not run.stopped and t <= RL.CLEAR_MS then RL.clearEnd(pn) end
         return nil
     end
     if run.mode == "accessible" then

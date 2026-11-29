@@ -127,8 +127,9 @@ l = line()
 check("NAME: a type the game cannot name keeps its type, never ?", l and l.line == "Base.Unknown, Crate, 1 of 1", l and l.line)
 getItemNameFromFullType = nil
 -- DONE (QA FM: the check is put up where the run ends, RL.done, not only when the bubble asks)
-local shown2 = {}
+local shown2, cleared = {}, {}
 ZeD.Bubbles = { noteIcon = function(pn, kind) shown2[#shown2 + 1] = kind end }
+ZeD.ActionBar.clearEnd = function(pn) cleared[#cleared + 1] = pn end
 local run = { mode = "casual", kind = "restock", done = true, doneMs = NOW }
 RL.done(0, run); RL.done(0, run)
 check("DONE: RL.done puts the check up once per run", #shown2 == 1 and shown2[1] == "check", #shown2)
@@ -136,6 +137,13 @@ RL.done(0, { mode = "hardcore", done = true })
 check("DONE: not for a Hardcore run", #shown2 == 1)
 R.runs[0] = run
 check("DONE: the bubble asking after does not put up a second", line() == nil and #shown2 == 1, #shown2)
+check("DONE: the last action's DONE bubble is dropped with the check (Hermit: check only)", #cleared >= 1 and cleared[1] == 0, #cleared)
+local nC = #cleared
+NOW = NOW + RL.CLEAR_MS + 10
+line()
+check("DONE: and no longer once RL.CLEAR_MS has passed", #cleared == nC, #cleared - nC)
+NOW = NOW - RL.CLEAR_MS - 10
+ZeD.ActionBar.clearEnd = nil
 ZeD.Bubbles = nil
 local rs = readFile(LD .. "ZeD_Restock.lua") or ""
 local fa = rs:find("local function finish(p, run, why)", 1, true)
