@@ -17,7 +17,7 @@
 --     equip, attach to a belt slot, fill at a tap; their total time;
 --   * the three ways (the Restock setting, 1 to 3): Hardcore takes from what is
 --     in reach now; Casual (the default) queues the takes as containers come
---     into reach; Accessible walks a route over the containers with the game's
+--     into reach; Access walks a route over the containers with the game's
 --     pathfinding walk and comes back to where you pressed;
 --   * any key or button cancels the queue (Casual then waits for the containers
 --     in reach to change; the other two stop), and a zombie coming into view or
@@ -67,7 +67,7 @@ local function touch() R.gen = R.gen + 1 end
 R.touch = touch
 
 -- ---------------------------------------------------------------------------
--- THE SETTING (Options.lua restock: Hardcore, Casual, Accessible)
+-- THE SETTING (Options.lua restock: Hardcore, Casual, Access)
 -- ---------------------------------------------------------------------------
 R.MODES = { "hardcore", "casual", "accessible" }
 --- the way the setting says now: "hardcore", "casual" (the default) or "accessible"
@@ -837,7 +837,7 @@ function R.timeText(sec)
 end
 
 -- ---------------------------------------------------------------------------
--- THE ROUTE (Accessible): the stops nearest first, then back where you pressed
+-- THE ROUTE (Access): the stops nearest first, then back where you pressed
 -- ---------------------------------------------------------------------------
 -- stops = { { sq, jobs = {...} } } in walking order from (x, y)
 function R.route(p, jobs)
@@ -922,7 +922,7 @@ end
 local function notice(p, run, text)
     run.notice = text
     run.noticeMs = getTimestampMs()
-    -- (a Casual / Accessible run says it in the thought bubble, ZeD_RestockLine.lua: no over-head note as well;
+    -- (a Casual / Access run says it in the thought bubble, ZeD_RestockLine.lua: no over-head note as well;
     -- Hermit, Nov 28 2026)
     local RL = ZeD.RestockLine
     if (run.mode == "casual" or run.mode == "accessible") and RL and RL.shown and RL.shown() then return end
@@ -1150,11 +1150,11 @@ local function tickRun(p, run)
         if not busy then tickCasual(p, run) end
         return
     end
-    -- Hardcore / Accessible: done when its actions have run
+    -- Hardcore / Access: done when its actions have run
     if not busy then finish(p, run, nil) end
 end
 
---- Accessible: which stop it walks to, of how many, and the time left (s).
+--- Access: which stop it walks to, of how many, and the time left (s).
 function R.progress(p, run)
     if not (run and run.stops) then return nil end
     local _, u = R.pending(p, run)

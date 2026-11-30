@@ -17,7 +17,7 @@
 --              the Equip tab's fold and to-do, the Journal page, the item
 --              card's Lists mark, the right-click rows, the Loadouts ring and
 --              Restock; the saved lists stay with the character.
---   restock    Hardcore / Casual (the default) / Accessible: how Restock and
+--   restock    Hardcore / Casual (the default) / Access: how Restock and
 --              Unpack go (ZeD_Restock.lua reads it each time).
 -- A combo is saved as its item's POSITION: the items only ever grow at the end.
 --
@@ -74,7 +74,7 @@ if LO.ready() and not LO.opts then
     LO.loadoutsOption = loadouts
 
     -- Restock: Hardcore takes from what is in reach now, Casual (the default) as containers come into reach,
-    -- Accessible walks the building for you
+    -- Access walks the building for you
     local restock = opts:addComboBox("restock", ZeD.tr("UI_ZeD_Settings_Restock"), ZeD.tr("UI_ZeD_Settings_RestockTip"))
     restock:addItem(ZeD.tr("UI_ZeD_Settings_RestockHardcore"), false)
     restock:addItem(ZeD.tr("UI_ZeD_Settings_RestockCasual"), true)    -- default
@@ -91,7 +91,7 @@ if LO.ready() and not LO.opts then
                   nameKey = "UI_ZeD_Settings_Restock", tipKey = "UI_ZeD_Settings_RestockTip" },
             } }
         -- the Additions preset: Vanilla leaves Loadouts off, Vanilla Plus turns it on with Restock Casual, Vanilla
-        -- Accessible with Restock Accessible. wasOn: a player who had ZeD's options saved before the Loadouts switch
+        -- Access with Restock Access. wasOn: a player who had ZeD's options saved before the Loadouts switch
         -- existed starts with it on, as before 1.0.
         ZeD.Options.joinPreset { owner = LO.OWNER, id = "loadouts", presets = { 1, 2, 2 }, wasOn = 2 }
         -- (Vanilla leaves Restock as it is: it does nothing while Loadouts is off)

@@ -3,7 +3,7 @@
 -- THE RESTOCK'S STEP OVER THE HEAD - client; the run itself is ZeD_Restock.lua,
 -- this only says where it is.
 --
--- While a Casual or Accessible restock (or unpack) runs, its step shows in the
+-- While a Casual or Access restock (or unpack) runs, its step shows in the
 -- thought bubble over the character's head, the one that already shows the
 -- action (ZeD-GUI's ZeD.ActionBar.addLine): under the running action's name, the
 -- next item, where it is and the count ("Screwdriver, Crate, 1 of 3") or, walking,
@@ -11,7 +11,7 @@
 -- a small bubble with a green check (ZeD.Bubbles.noteIcon) and the line goes;
 -- stopped, the stop's reason in the bubble for a moment. The full
 -- to-do stays on the loadout's Journal page. Stopping is the game's way: walk,
--- or press any pad button (Casual then waits, Accessible stops; ZeD_Restock.lua).
+-- or press any pad button (Casual then waits, Access stops; ZeD_Restock.lua).
 -- (Hermit, Nov 28 2026: this replaces the to-do pinned at the screen's left edge,
 -- the one panel ZeD put in the middle of the screen's side.)
 -- ============================================================================
@@ -87,7 +87,7 @@ function RL.next(p, run)
 end
 
 --- The run is done (Hermit, Nov 28 2026: "just a check, a green check, in a smaller bubble"): the check over player
---- pn's head, once per run. Casual and Accessible only, as the line.
+--- pn's head, once per run. Casual and Access only, as the line.
 function RL.done(pn, run)
     if not run or run._rlChecked or not (run.mode == "casual" or run.mode == "accessible") then return end
     run._rlChecked = true
@@ -105,7 +105,7 @@ function RL.clearEnd(pn)
     if AB and AB.clearEnd then pcall(AB.clearEnd, pn) end
 end
 
---- The bubble's line for player pn: { head, line, tone } or nil (no Casual / Accessible run, or its end gone by).
+--- The bubble's line for player pn: { head, line, tone } or nil (no Casual / Access run, or its end gone by).
 function RL.line(pn)
     if not (ZeD.Lists and ZeD.Lists.on()) then return nil end   -- (Loadouts and outfits off: Options.lua)
     local run = R.runs[pn]
