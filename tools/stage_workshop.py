@@ -112,7 +112,7 @@ def main():
         desc = desc.replace("LOADOUTS_ID", item)
     if len(desc) > LIMIT:
         raise SystemExit("STOP: the page text is %d characters, over %d" % (len(desc), LIMIT))
-    if "·" in desc:
+    if "\u00b7" in desc:
         raise SystemExit("STOP: the page text has a middle dot")
     waits = sorted(set(re.findall(r"\b(ZEDGUI_(?:LINK|ID)|LOADOUTS_(?:LINK|ID))\b", desc)))
 
