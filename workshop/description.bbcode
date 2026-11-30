@@ -1,36 +1,36 @@
 [h1]Make a list, click to pack, and let's ride.[/h1]
-ZeD-GUI: Loadouts is an add-on for [url=ZEDGUI_LINK]ZeD-GUI[/url]. It saves loadouts and outfits for each character: what you carry and what you wear, kept as lists with the character's save. Restock packs a list for you from the containers around you, and Unpack puts things back where they belong.
+ZeD-GUI: Loadouts is an add-on for [url=ZEDGUI_LINK]ZeD-GUI[/url]. A loadout is a list of what you carry, and an outfit is a list of what you wear. Each character keeps its own lists, stored in that character's save. Restock packs a list for you from the containers around you, and Unpack puts things back where they belong.
+
 [img]https://raw.githubusercontent.com/hermit-the-trog/ZeD.UI/main/ZeDUI/workshop/description_img/addons/loadouts_subscribe.gif[/img]
 
-Works with Build 42: Yes | Multiplayer: Yes | Safe to add and remove from an existing save: Yes
+Build 42: Yes | Multiplayer: Yes | Add or remove mid-save: Yes
 Version: 1.0 | Workshop ID: LOADOUTS_ID | Mod ID: ZeDLoadouts
 
-[b]📌 Needs ZeD-GUI. After you subscribe, turn it on in ZeD setup, in the Additions group: Loadouts and outfits starts off.[/b]
+[b]📌 Needs ZeD-GUI, and it is off by default. After you subscribe, open ZeD setup and turn on "Loadouts and outfits" in the Additions group.[/b]
 
 [h3]🎒 Where it shows[/h3]
 [list]
-[*]The Equipment tab: a Loadouts fold under the doll, and a to-do of what is missing. The doll marks the missing pieces in their empty slots.
-[*]The Journal: a Loadouts page to build and edit your lists.
-[*]The item card: a Lists mark, and the lists the item is in.
+[*]The Equipment tab: a Loadouts fold under the doll, with a to-do list of what is missing. The doll also marks missing pieces in their empty slots.
+[*]The Journal: a Loadouts page where you build and edit your lists.
+[*]The item card: a mark showing which lists the item is on.
 [*]The right-click menu: Save to loadout and Save to outfit.
 [*]The controller: a Loadouts ring on the Character wheel.
 [/list]
 
 [h3]📦 Restock and Unpack[/h3]
 [list]
-[*]Restock takes a list's things from the containers around you and puts them on you with the game's own timed actions.
-[*]Unpack puts things back where their kind lives when you are home.
-[*]Three ways to restock, in ZeD setup: Hardcore takes from what is in reach now, Casual takes from containers as they come into reach, and Accessible walks the building for you.
+[*]Restock gathers everything on a list from the containers in the building you are in, then packs or wears it. It only uses containers you have already looked into.
+[*]When there is a choice, it takes the food that spoils first, the tool in the best condition and the fullest bottle.
+[*]It uses the game's own timed actions, so it takes as long as doing it by hand.
+[*]Unpack works when you are back in the building where you last restocked. Loot goes to the container that already holds that kind of item. If nothing of that kind is kept there yet, you pick a container once and it is remembered.
+[*]Leftover supplies stay packed unless they are about to spoil, and your gear and outfit stay on you.
+[*]ZeD setup offers three ways to restock. Hardcore takes only what is within reach now. Casual takes from each container as you pass it. Access walks the building for you and comes back.
 [/list]
 
 [h3]🌐 On a server[/h3]
-[list]
-[*]Each player keeps their own lists with their own character.
-[/list]
+Each player's lists stay with their own character, so nobody sees or changes anyone else's.
 
 [h3]🔧 For mod makers[/h3]
-[list]
-[*]Loadouts is built only on ZeD-GUI's add-on hooks, and its code is written to be read. It is the worked example for anyone making a ZeD-GUI add-on.
-[/list]
+Loadouts is built only on ZeD-GUI's add-on hooks, and its code is written to be read. If you want to build your own ZeD-GUI add-on, tear this one apart and see how it's done.
 
-Made by Hermit the Trog. ZeD-GUI's [url=https://github.com/hermit-the-trog/ZeD.UI/blob/main/LICENSE]source-available license[/url] covers it.
+Designed and directed by Hermit the Trog, an artist and designer. The code was written by Claude to his direction. It is on [url=https://github.com/hermit-the-trog/ZeD-Loadouts]GitHub[/url] under ZeD-GUI's [url=https://github.com/hermit-the-trog/ZeD-Loadouts/blob/master/LICENSE.txt]source-available license[/url].

@@ -4,7 +4,7 @@ One post per problem, please. A good report has:
 [list]
 [*]The versions. Bug report, in the menu under the box at the right end of any ZeD window's title bar (or on a controller's Select wheel), copies ZeD-GUI's version, the game's version and your mod list with each mod's version, Loadouts included. Paste that at the top.
 [*]Single player or a server.
-[*]Which Restock you use (Hardcore, Casual or Accessible, in ZeD setup).
+[*]Which Restock you use (Hardcore, Casual or Access, in ZeD setup).
 [*]What you did, what you expected and what happened. For Restock and Unpack, say what the list held and where the things were: on you, in a bag, in a container in the same room or elsewhere in the building.
 [*]console.txt: C:\Users\(you)\Zomboid\console.txt on Windows, ~/Zomboid/console.txt on Linux and macOS. The game replaces this file each time it starts, so copy it before you restart. Upload it to a paste site and post the link.
 [*]A screenshot, if the problem is something you can see: the Loadouts fold, the to-do or the Journal's Loadouts page.
