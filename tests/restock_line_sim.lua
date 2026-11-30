@@ -3,10 +3,10 @@
 -- ZeD_RestockLine.lua on stubs, with no game running:
 --   HOOK    the file registers "restock" with ZeD's action bar, and nothing when ZeD has no such point
 --   OFF     no line for Loadouts off, no run, a Hardcore run, a run whose end has gone by
---   RUN     Casual: the last notice (commas for " | "), else the waiting line; Accessible: "Walking to 2 of 3, ..."
+--   RUN     Casual: the last notice (commas for " | "), else the waiting line; Access: "Walking to 2 of 3, ..."
 --           from the run's progress, else the taking line; unpack's head is Unpack
 --   END     done: a green check in a small bubble, once, and no line; stopped: the reason under the head (dim)
---   NOTE    a Casual / Accessible run's notice stays out of the over-head notes once the line is shown
+--   NOTE    a Casual / Access run's notice stays out of the over-head notes once the line is shown
 -- Run from the add-on's folder:  lua51 tests/restock_line_sim.lua
 local ADDON = string.gsub(arg and arg[0] or "", "tests[/\\]restock_line_sim%.lua$", "")
 local LD = ADDON .. "42/media/lua/client/ZeDLoadouts/"

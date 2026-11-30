@@ -3,7 +3,7 @@
 -- ZeD's plugin_points_sim, small). Before 1.0 ZeD made "loadouts" and "restock" under its own owner (ZeD_UI); now the
 -- add-on makes them under ZeDLoadouts, and a player's values must come with them:
 --   NEW       a new player: Loadouts Off, Restock Casual; both are additions with the presets they had (Vanilla off,
---             Vanilla Plus on with Casual, Vanilla Accessible on with Accessible); the rows sit in ZeD setup's
+--             Vanilla Plus on with Casual, Vanilla Access on with Access); the rows sit in ZeD setup's
 --             Additions after Hidden facts, Restock only while Loadouts is on; ZeD makes neither option itself
 --   EXISTING  a player who had ZeD saved before the Loadouts switch existed (ZeD's lines, none for it): Loadouts on
 --   CARRY     a player who saved them under ZeD_UI: the values carried over once (Off stays Off, a Restock pick stays);
