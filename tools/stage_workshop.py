@@ -22,11 +22,11 @@ workshop/description.bbcode; with no ZeD.UI checkout, the copy is used. Its two 
 The two steps (all on Hermit's go, with ZeD-GUI 1.0 and Multi-Slot; the order is ZeD.UI's
 ZeDUI/tools/release/RELEASE_1_0_MAP.md, and its release_1_0.py stages and fills this item the same way):
   1. Before the first Upload: py -I tools/stage_workshop.py <ZeD-GUI id>
-     Visibility is "private" (Hidden; Steam's visibility 2). The game's Workshop window uploads it (SteamCMD can't set
+     Visibility was "private" for the first upload; since Dec 1 2026 it is always "public" (Hermit). The game's Workshop window uploads it (SteamCMD can't set
      a new item's tags) and writes the new id into workshop.txt.
   2. After the first Upload: run the same line again. It keeps the new id and fills LOADOUTS_ID, so the page is
      complete; paste it in on the item page (Edit title and description) or Upload once more from the game.
-     The item turns Public on its page after the check, and the next staging keeps whatever visibility it has.
+     The item is Public (3848812318), and every staging writes visibility=public.
 
 Steam's description limit is 8,000 characters, and the game adds a "Workshop ID" and a "Mod ID" line, so the page
 text must stay under about 7,900.
@@ -39,7 +39,7 @@ import shutil
 TITLE = "ZeD-GUI: Loadouts"                  # the mod's name= in 42/mod.info
 FOLDER = "ZeD-Loadouts"
 TAGS = "Build 42;Interface;QoL"
-NEW_VISIBILITY = "private"                    # Hidden for the first upload; after that the item's own setting is kept
+VISIBILITY = "public"                         # Hermit, Dec 1 2026: all our mods are public and stay so (the game's Upload reads it)
 LIMIT = 7900
 LINK = "https://steamcommunity.com/sharedfiles/filedetails/?id="
 NOT_OURS = {"3824968485": "the ZeD-GUI beta", "3841153250": "Multi-Slot"}
@@ -88,7 +88,7 @@ def main():
     zed_id = args[0] if args and args[0].isdigit() else field("ZeD-GUI", "id")
     if zed_id in NOT_OURS:
         raise SystemExit("STOP: %s is %s, not the new ZeD-GUI 1.0 item" % (zed_id, NOT_OURS[zed_id]))
-    visibility = field(FOLDER, "visibility") or NEW_VISIBILITY
+    visibility = VISIBILITY
 
     # the mod
     files = [(os.path.join(REPO, "42"), "42"), (os.path.join(REPO, "common"), "common")]
