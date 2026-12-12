@@ -1,0 +1,1 @@
+1.0.1: A new icon in the mods list, the red ZeD disk with a list mark, like the other add-ons.
